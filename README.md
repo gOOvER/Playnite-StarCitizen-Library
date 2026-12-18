@@ -4,11 +4,12 @@
 [![Website](https://img.shields.io/badge/playnite.goover.dev-Showcase%20%26%20Downloads-ea8024?style=flat-square&logo=googlechrome&logoColor=white)](https://playnite.goover.dev)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg?style=flat-square)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-F16061?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=flat-square&logo=discord&logoColor=white)](https://dsc.gg/goover)
 
 A native Playnite library plugin that automatically detects, imports, and launches Star Citizen channels (**LIVE**, **PTU**, **EPTU**, **HOTFIX**, **TECH-PREVIEW**) without any manual executable or path configuration.
 
 🌐 **Official Showcase & Direct Downloads**: [https://playnite.goover.dev/](https://playnite.goover.dev/)  
-[GitHub Repository](https://github.com/gOOvER/Playnite-StarCitizen-Library) | [Issue Tracker](https://github.com/gOOvER/Playnite-StarCitizen-Library/issues)
+[GitHub Repository](https://github.com/gOOvER/Playnite-StarCitizen-Library) | [Issue Tracker](https://github.com/gOOvER/Playnite-StarCitizen-Library/issues) | [Discord](https://dsc.gg/goover)
 
 ---
 
@@ -57,6 +58,7 @@ The packaged extension will be generated in the project root as `*.pext`.
 
 If you enjoy this plugin and want to support its ongoing development, feel free to support on Ko-fi:
 
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://dsc.gg/goover)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20gOOvER-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/goover)
 
 Direct link: [https://ko-fi.com/goover](https://ko-fi.com/goover)
