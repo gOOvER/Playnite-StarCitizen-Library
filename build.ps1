@@ -3,23 +3,37 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 
 Write-Host "==> Building StarCitizenLibrary ($Configuration)..." -ForegroundColor Cyan
-dotnet build (Join-Path $root 'StarCitizenLibrary.csproj') -c $Configuration -m:4
+$buildArgs = @('build', (Join-Path $root 'StarCitizenLibrary.csproj'), '-c', $Configuration, '-m:4')
+if ($Configuration -eq 'Release') {
+    $buildArgs += @('-p:DebugType=none', '-p:DebugSymbols=false')
+}
+& dotnet @buildArgs
 if ($LASTEXITCODE -ne 0) { throw "Build failed." }
 
-$outDir = Join-Path $root "bin\\$Configuration\\net462"
-$toolbox = "$env:LOCALAPPDATA\\Playnite\\Toolbox.exe"
+$outDir = Join-Path $root "bin\$Configuration\net462"
+# Defensively strip Playnite host assemblies before packaging
+Get-ChildItem -Path $outDir -Include "Playnite*.dll" -Recurse | Remove-Item -Force
+
+$toolbox = "$env:LOCALAPPDATA\Playnite\Toolbox.exe"
 if (Test-Path $toolbox) {
     Write-Host "==> Packaging extension (.pext)..." -ForegroundColor Cyan
-    & $toolbox pack $outDir $root
-    if ($LASTEXITCODE -ne 0) { throw "Packaging failed." }
+    $tempPackDir = Join-Path ([System.IO.Path]::GetTempPath()) ("StarCitizenLibrary_pack_" + [guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $tempPackDir -Force | Out-Null
+    try {
+        & $toolbox pack $outDir $tempPackDir
+        if ($LASTEXITCODE -ne 0) { throw "Packaging failed." }
 
-    # Rename to clean versioned name (e.g. StarCitizenLibrary_v0.1.0.pext)
-    $version = if ((Get-Content (Join-Path $outDir 'extension.yaml') -Raw) -match '(?m)^Version:\s*([^\r\n]+)') { $Matches[1].Trim() } else { "0.1.0" }
-    $rawPext = Get-ChildItem -Path $root -Filter "*.pext" | Where-Object { $_.Name -like "*StarCitizenLibrary*" } | Select-Object -First 1
-    if ($rawPext) {
-        $cleanName = "StarCitizenLibrary_v${version}.pext"
-        Rename-Item $rawPext.FullName -NewName $cleanName -Force
-        Write-Host "==> Successfully packaged $cleanName in $root" -ForegroundColor Green
+        # Rename to clean versioned name (e.g. StarCitizenLibrary_v1.0.0.pext)
+        $version = if ((Get-Content (Join-Path $outDir 'extension.yaml') -Raw) -match '(?m)^Version:\s*([^\r\n]+)') { $Matches[1].Trim() } else { "0.1.0" }
+        $rawPext = Get-ChildItem -Path $tempPackDir -Filter "*.pext" | Select-Object -First 1
+        if ($rawPext) {
+            $cleanName = "StarCitizenLibrary_v${version}.pext"
+            $destPath = Join-Path $root $cleanName
+            Move-Item $rawPext.FullName -Destination $destPath -Force
+            Write-Host "==> Successfully packaged $cleanName in $root" -ForegroundColor Green
+        }
+    } finally {
+        Remove-Item -Path $tempPackDir -Recurse -Force -ErrorAction SilentlyContinue
     }
 } else {
     Write-Host "Toolbox.exe not found at $toolbox; skipping packaging." -ForegroundColor Yellow

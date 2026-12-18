@@ -17,7 +17,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup .NET SDK
       uses: actions/setup-dotnet@v4
@@ -47,14 +47,40 @@ jobs:
         $pextName = "StarCitizenLibrary_v${version}.pext"
         $pextPath = Join-Path "bin" $pextName
 
+        # Defensively strip Playnite host assemblies and debug symbols before packaging
+        Get-ChildItem -Path $outDir -Include "Playnite*.dll","*.pdb" -Recurse | Remove-Item -Force
+
         Write-Host "Creating extension package: $pextName"
         Compress-Archive -Path "$outDir\*" -DestinationPath $pextPath -Force
+
+        # Verify archive contents to prevent Playnite "Extension is not packaged properly" errors
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $pextPath))
+        try {
+          $entries = $zip.Entries | ForEach-Object { $_.FullName }
+          Write-Host "Package entries:`n$($entries -join "`n")"
+          if (-not ($entries -contains "extension.yaml")) {
+            Write-Error "extension.yaml missing from package root!"
+            exit 1
+          }
+          if (-not ($entries -contains "StarCitizenLibrary.dll")) {
+            Write-Error "StarCitizenLibrary.dll missing from package root!"
+            exit 1
+          }
+          $forbidden = $entries | Where-Object { $_ -match '(?i)(^|[\\/])Playnite(\.SDK|\.Common)?\.dll$' }
+          if ($forbidden) {
+            Write-Error "Forbidden Playnite host assemblies found in package: $($forbidden -join ', ')"
+            exit 1
+          }
+        } finally {
+          $zip.Dispose()
+        }
 
         echo "pext_name=$pextName" >> $env:GITHUB_OUTPUT
         echo "pext_path=$pextPath" >> $env:GITHUB_OUTPUT
 
     - name: Upload Build Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.package.outputs.pext_name }}
         path: ${{ steps.package.outputs.pext_path }}
