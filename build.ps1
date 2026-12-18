@@ -1,4 +1,7 @@
-param([string]$Configuration = 'Release')
+param(
+    [string]$Configuration = 'Release',
+    [switch]$NoInstall
+)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 
@@ -37,4 +40,25 @@ if (Test-Path $toolbox) {
     }
 } else {
     Write-Host "Toolbox.exe not found at $toolbox; skipping packaging." -ForegroundColor Yellow
+}
+
+if (-not $NoInstall) {
+    $extTarget = "$env:APPDATA\Playnite\Extensions\StarCitizenLibrary_d2146b15-4cfc-40cc-93dd-1297e2e0aa49"
+
+    # Close Playnite if running so loaded DLLs are not locked
+    $playniteProcs = Get-Process -Name "Playnite.DesktopApp", "Playnite" -ErrorAction SilentlyContinue
+    if ($playniteProcs) {
+        Write-Host "==> Closing Playnite to unlock extension DLLs..." -ForegroundColor Yellow
+        $playniteProcs | Stop-Process -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 700
+    }
+
+    Write-Host "==> Installing to Playnite extensions directory: $extTarget..." -ForegroundColor Cyan
+    if (!(Test-Path $extTarget)) {
+        New-Item -ItemType Directory -Path $extTarget -Force | Out-Null
+    }
+    # Remove any stale Playnite host assemblies or debug symbols from previous installs
+    Get-ChildItem -Path $extTarget -Include "Playnite*.dll","*.pdb" -Recurse -ErrorAction SilentlyContinue | Remove-Item -Force
+    Copy-Item -Path "$outDir\*" -Destination $extTarget -Recurse -Force
+    Write-Host "==> Extension successfully installed to $extTarget" -ForegroundColor Green
 }

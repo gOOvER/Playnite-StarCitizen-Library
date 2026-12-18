@@ -5,6 +5,13 @@ All notable changes to the Roberts Space Industries (Star Citizen) Library plugi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Updated `build.ps1` to automatically sync freshly built extension files (DLL, `extension.yaml`, `icon.png`, localizations) to `%APPDATA%\Playnite\Extensions\StarCitizenLibrary_d2146b15-4cfc-40cc-93dd-1297e2e0aa49` (with `-NoInstall` opt-out) and clean up stale `Playnite*.dll` / `*.pdb` files.
+
+---
+
 ## [1.0.1] - 2026-12-18
 
 ### Changed
