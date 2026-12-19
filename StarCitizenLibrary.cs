@@ -324,11 +324,25 @@ namespace StarCitizenLibrary
                             }
                         }
 
-                        // Ensure Star Citizen has a proper icon instead of the generic gamepad placeholder
-                        if (string.IsNullOrEmpty(dbGame.Icon))
+                        // Ensure Star Citizen has the official RSI icon instead of an empty or old 9326-byte gamepad placeholder
+                        var iconPath = Path.Combine(GetPluginFolder(), "icon.png");
+                        if (File.Exists(iconPath))
                         {
-                            var iconPath = Path.Combine(GetPluginFolder(), "icon.png");
-                            if (File.Exists(iconPath))
+                            bool needsIcon = string.IsNullOrEmpty(dbGame.Icon);
+                            if (!needsIcon)
+                            {
+                                try
+                                {
+                                    var existingIconPath = PlayniteApi.Database.GetFullFilePath(dbGame.Icon);
+                                    if (!File.Exists(existingIconPath) || new FileInfo(existingIconPath).Length == 9326)
+                                    {
+                                        needsIcon = true;
+                                    }
+                                }
+                                catch { }
+                            }
+
+                            if (needsIcon)
                             {
                                 dbGame.Icon = PlayniteApi.Database.AddFile(iconPath, dbGame.Id);
                                 modified = true;
