@@ -1,5 +1,14 @@
 AddonId: StarCitizenLibrary_d2146b15-4cfc-40cc-93dd-1297e2e0aa49
 Packages:
+  - Version: 1.0.3
+    RequiredApiVersion: 6.18.0
+    ReleaseDate: 2026-12-19
+    PackageUrl: https://github.com/gOOvER/Playnite-StarCitizen-Library/releases/download/v1.0.3/StarCitizenLibrary_v1.0.3.pext
+    Changelog:
+      - Removed legacy stale HTML stats table from game description and automatically cleaned existing entries
+      - Deduplicated Space Sim tag and automatically assigned official RSI icon to existing entries
+      - Optimized GetPlayActions by skipping recursive directory-size and pilot-log scan
+      - Fixed clicking the RSI client icon in Playnite sidebar when RSI Launcher is already running
   - Version: 1.0.1
     RequiredApiVersion: 6.18.0
     ReleaseDate: 2026-12-18

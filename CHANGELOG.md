@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.0.3] - 2026-12-19
+
 ### Changed
 - Removed the legacy stale HTML stats table (`Version`, `SSD-Größe`, `Letzte Shard`, `Pfad`) from game `Description` and automatically clean it from existing library entries during `OnLibraryUpdated`.
 - Removed duplicate `Space Sim` tag (already assigned as a Genre) and automatically deduplicate it on existing entries during `OnLibraryUpdated`.
