@@ -190,7 +190,8 @@ namespace StarCitizenLibrary
             string customPath = null,
             bool includePtu = true,
             bool includeEptu = true,
-            bool includeTechPreview = true)
+            bool includeTechPreview = true,
+            bool computeSizeAndPilot = true)
         {
             var installations = new List<StarCitizenInstallation>();
             var rsiLauncherPath = FindRsiLauncher();
@@ -238,9 +239,9 @@ namespace StarCitizenLibrary
                     if (!File.Exists(exePath) && !File.Exists(launcherExe)) continue;
 
                     var chosenExe = File.Exists(launcherExe) ? launcherExe : exePath;
-                    var versionInfo = ReadVersion(channelDir, exePath);
-                    var installSize = CalculateDirectorySize(channelDir);
-                    var pilot = ReadPilotInfo(channelDir);
+                    var versionInfo = computeSizeAndPilot ? ReadVersion(channelDir, exePath) : new VersionInfo { Version = "Alpha" };
+                    var installSize = computeSizeAndPilot ? CalculateDirectorySize(channelDir) : null;
+                    var pilot = computeSizeAndPilot ? ReadPilotInfo(channelDir) : null;
 
                     installations.Add(new StarCitizenInstallation
                     {

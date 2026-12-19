@@ -46,7 +46,8 @@ namespace StarCitizenLibrary
                 settings.Settings.CustomInstallPath,
                 settings.Settings.ImportPtu,
                 settings.Settings.ImportEptu,
-                settings.Settings.ImportTechPreview
+                settings.Settings.ImportTechPreview,
+                computeSizeAndPilot: false
             );
 
             var install = installations.FirstOrDefault(i =>
@@ -86,7 +87,8 @@ namespace StarCitizenLibrary
                 settings.Settings.CustomInstallPath,
                 settings.Settings.ImportPtu,
                 settings.Settings.ImportEptu,
-                settings.Settings.ImportTechPreview
+                settings.Settings.ImportTechPreview,
+                computeSizeAndPilot: true
             );
 
             if (installations.Any())
@@ -127,12 +129,10 @@ namespace StarCitizenLibrary
 
                 var tags = new HashSet<MetadataProperty>
                 {
-                    new MetadataNameProperty("Space Sim"),
                     new MetadataNameProperty("Persistent Universe"),
                     new MetadataNameProperty(string.Format("Channel: {0}", install.Channel))
                 };
 
-                string pilotLine = "";
                 if (install.Pilot != null && !string.IsNullOrEmpty(install.Pilot.Name))
                 {
                     tags.Add(new MetadataNameProperty("Pilot: " + install.Pilot.Name));
@@ -140,26 +140,9 @@ namespace StarCitizenLibrary
                     {
                         tags.Add(new MetadataNameProperty("RSI Account: " + install.Pilot.AccountId));
                     }
-                    pilotLine = "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenPilotLabel") + "</b></td><td>" + install.Pilot.Name + " (ID: " + (install.Pilot.AccountId ?? unknownStr) + ")</td></tr>";
                 }
 
-                string shardLine = "";
-                if (install.Pilot != null && !string.IsNullOrEmpty(install.Pilot.LastShard))
-                {
-                    shardLine = "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenLastShardLabel") + "</b></td><td>" + install.Pilot.LastShard + "</td></tr>";
-                }
-
-                var sizeGbStr = install.InstallSize.HasValue ? string.Format("{0:F2} GB", install.InstallSize.Value / (1024.0 * 1024.0 * 1024.0)) : unknownStr;
-
-                var descriptionHtml = ResourceProvider.GetString("LOCStarCitizenGameDescription") +
-                    "<table style='border-collapse: collapse; margin-top: 8px; font-size: 13px;'>" +
-                    pilotLine +
-                    "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenVersionLabel") + "</b></td><td>" + (install.Version ?? "Alpha") + " (" + (install.RawVersion ?? "") + ")</td></tr>" +
-                    "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenChannelLabel") + "</b></td><td>" + install.Channel + "</td></tr>" +
-                    "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenInstallSizeLabel") + "</b></td><td>" + sizeGbStr + "</td></tr>" +
-                    shardLine +
-                    "<tr><td><b>" + ResourceProvider.GetString("LOCStarCitizenPathLabel") + "</b></td><td>" + install.InstallDirectory + "</td></tr>" +
-                    "</table>";
+                var descriptionHtml = ResourceProvider.GetString("LOCStarCitizenGameDescription");
 
                 var actions = new List<GameAction>();
 
@@ -322,6 +305,34 @@ namespace StarCitizenLibrary
                         {
                             dbGame.Version = install.Version;
                             modified = true;
+                        }
+
+                        // Remove legacy stale HTML stats table from Description
+                        if (!string.IsNullOrEmpty(dbGame.Description) && dbGame.Description.Contains("<table style='border-collapse: collapse;"))
+                        {
+                            dbGame.Description = ResourceProvider.GetString("LOCStarCitizenGameDescription");
+                            modified = true;
+                        }
+
+                        // Remove duplicate "Space Sim" tag (already present in Genres)
+                        if (dbGame.TagIds != null && dbGame.TagIds.Count > 0)
+                        {
+                            var dupTag = PlayniteApi.Database.Tags.FirstOrDefault(t => string.Equals(t.Name, "Space Sim", StringComparison.OrdinalIgnoreCase));
+                            if (dupTag != null && dbGame.TagIds.Remove(dupTag.Id))
+                            {
+                                modified = true;
+                            }
+                        }
+
+                        // Ensure Star Citizen has a proper icon instead of the generic gamepad placeholder
+                        if (string.IsNullOrEmpty(dbGame.Icon))
+                        {
+                            var iconPath = Path.Combine(GetPluginFolder(), "icon.png");
+                            if (File.Exists(iconPath))
+                            {
+                                dbGame.Icon = PlayniteApi.Database.AddFile(iconPath, dbGame.Id);
+                                modified = true;
+                            }
                         }
 
                         if (modified)

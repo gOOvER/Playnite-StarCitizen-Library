@@ -8,7 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- Removed the legacy stale HTML stats table (`Version`, `SSD-Größe`, `Letzte Shard`, `Pfad`) from game `Description` and automatically clean it from existing library entries during `OnLibraryUpdated`.
+- Removed duplicate `Space Sim` tag (already assigned as a Genre) and automatically deduplicate it on existing entries during `OnLibraryUpdated`.
+- Optimized `GetPlayActions` by skipping the recursive directory-size and pilot-log scan (`computeSizeAndPilot: false`) when resolving play actions.
 - Updated `build.ps1` to automatically sync freshly built extension files (DLL, `extension.yaml`, `icon.png`, localizations) to `%APPDATA%\Playnite\Extensions\StarCitizenLibrary_d2146b15-4cfc-40cc-93dd-1297e2e0aa49` (with `-NoInstall` opt-out) and clean up stale `Playnite*.dll` / `*.pdb` files.
+
+### Fixed
+- Fixed clicking the RSI client icon in Playnite's sidebar doing nothing when `RSI Launcher` is already running by restoring and focusing the existing launcher window.
+- Automatically assign the RSI `icon.png` to existing Star Citizen library entries that still have an empty/placeholder icon during `OnLibraryUpdated`.
 
 ---
 
