@@ -6,8 +6,10 @@ Module: StarCitizenLibrary.dll
 Type: GameLibrary
 Icon: icon.png
 Links:
+  - Name: Website
+    Url: https://niteforge.dev
   - Name: GitHub
-    Url: https://github.com/gOOvER/Playnite-StarCitizen-Library
+    Url: https://github.com/NiteForge/StarCitizen-Library
   - Name: Ko-fi
     Url: https://ko-fi.com/goover
 

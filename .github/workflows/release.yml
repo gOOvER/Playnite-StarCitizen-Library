@@ -131,7 +131,7 @@ jobs:
         $notes += "`r`n`r`n---`r`n### 🛡️ Package Integrity`r`n"
         $notes += "- **File:** ${bt}${pextName}${bt}`r`n"
         $notes += "- **SHA-256:** ${bt}${hash}${bt}`r`n"
-        $notes += "`r`n---`r`n📋 **Full Changelog:** https://github.com/gOOvER/Playnite-StarCitizen-Library/blob/main/CHANGELOG.md"
+        $notes += "`r`n---`r`n📋 **Full Changelog:** https://github.com/NiteForge/StarCitizen-Library/blob/main/CHANGELOG.md"
 
         Set-Content -Path "bin/RELEASE_NOTES.md" -Value $notes -Encoding UTF8
 

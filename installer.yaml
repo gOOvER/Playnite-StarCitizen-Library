@@ -3,7 +3,7 @@ Packages:
   - Version: 1.0.3
     RequiredApiVersion: 6.18.0
     ReleaseDate: 2026-12-19
-    PackageUrl: https://github.com/gOOvER/Playnite-StarCitizen-Library/releases/download/v1.0.3/StarCitizenLibrary_v1.0.3.pext
+    PackageUrl: https://github.com/NiteForge/StarCitizen-Library/releases/download/v1.0.3/StarCitizenLibrary_v1.0.3.pext
     Changelog:
       - Removed legacy stale HTML stats table from game description and automatically cleaned existing entries
       - Deduplicated Space Sim tag and automatically assigned official RSI icon to existing entries
@@ -12,13 +12,13 @@ Packages:
   - Version: 1.0.1
     RequiredApiVersion: 6.18.0
     ReleaseDate: 2026-12-18
-    PackageUrl: https://github.com/gOOvER/Playnite-StarCitizen-Library/releases/download/v1.0.1/StarCitizenLibrary_v1.0.1.pext
+    PackageUrl: https://github.com/NiteForge/StarCitizen-Library/releases/download/v1.0.1/StarCitizenLibrary_v1.0.1.pext
     Changelog:
       - Replaced placeholder gamepad icon with the official 256x256 Roberts Space Industries (RSI) icon
   - Version: 1.0.0
     RequiredApiVersion: 6.18.0
     ReleaseDate: 2026-12-18
-    PackageUrl: https://github.com/gOOvER/Playnite-StarCitizen-Library/releases/download/v1.0.0/StarCitizenLibrary_v1.0.0.pext
+    PackageUrl: https://github.com/NiteForge/StarCitizen-Library/releases/download/v1.0.0/StarCitizenLibrary_v1.0.0.pext
     Changelog:
       - Fixed Playnite "Extension is not packaged properly" error by excluding Playnite.SDK.dll from .pext packages
       - Updated PlayniteSDK dependency to 6.18.0
@@ -27,7 +27,7 @@ Packages:
   - Version: 0.1.0
     RequiredApiVersion: 6.17.0
     ReleaseDate: 2026-10-03
-    PackageUrl: https://github.com/gOOvER/Playnite-StarCitizen-Library/releases/download/v0.1.0/StarCitizenLibrary_v0.1.0.pext
+    PackageUrl: https://github.com/NiteForge/StarCitizen-Library/releases/download/v0.1.0/StarCitizenLibrary_v0.1.0.pext
     Changelog:
       - Initial release of Roberts Space Industries (Star Citizen) Library plugin
       - Zero-configuration detection across all local drives (LIVE, PTU, EPTU, HOTFIX, TECH-PREVIEW)
